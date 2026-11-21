@@ -1,10 +1,10 @@
 "use client";
 // Hero: title, subtitle and the field. While you type, under the field you see live if the @ is free;
 // when it is, a small card with your @ appears under it (and points to "La tua carta"). Clear the name and the card goes away.
-// The placeholder types example names by itself while the field is empty. Plain matte black behind (the page background).
+// The placeholder types example names by itself while the field is empty. Everything centred, only the words:
+// a soft light breathes behind the title and a gleam runs over "18kbio". (The ring of profiles, Showcase, is off for now.)
 import { useEffect, useRef, useState } from "react";
 import { HANDLE_RE, reducedMotion, sanitize } from "@/lib/site";
-import Showcase from "@/components/Showcase";
 import { useHandle } from "@/lib/handle";
 import { useT } from "@/lib/i18n";
 
@@ -66,17 +66,16 @@ export default function Hero() {
   };
 
   return (
-    <section id="top" aria-label={t("h1a")} className="vh relative isolate flex items-center justify-center overflow-hidden max-lg:min-h-[740px]">
-
-      {/* computer: the title and the field on the left, the ring of real profiles on the right */}
-      <div className="relative z-[2] mx-auto grid w-full max-w-[1440px] grid-cols-[minmax(0,1fr)] items-center lg:[zoom:1.1] gap-4 px-4 pb-16 pt-[96px] lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] lg:pl-10 lg:pr-0 lg:pb-10">
-      <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+    <section id="top" aria-label={t("h1a")} className="vh relative isolate flex items-center justify-center overflow-hidden">
+      {/* a soft white light behind the words, breathing slowly */}
+      <div aria-hidden className="hero-light pointer-events-none absolute left-1/2 top-1/2 -z-[1] h-[70%] w-[min(1100px,130vw)] -translate-x-1/2 -translate-y-1/2" />
+      <div className="relative z-[2] mx-auto flex w-full max-w-[1100px] flex-col items-center px-4 pb-16 pt-[96px] text-center lg:[zoom:1.1]">
         <a href="/esplora" style={{ animationDelay: ".05s" }}
           className="rise mb-7 inline-flex items-center gap-2 rounded-full border border-white/[.1] bg-white/[.04] px-3 py-1 text-[13px] text-muted transition-colors hover:border-white/25 hover:text-white">
           <i aria-hidden className="size-2 rounded-full bg-white/80" /> {t("exploreBtn")} <span aria-hidden>→</span>
         </a>
         {/* one line: "La tua identità, su 18kbio" */}
-        <h1 aria-label={`${t("h1a")} ${t("h1b")} 18kbio`} className="whitespace-nowrap text-[clamp(23px,8.4vw,44px)] font-bold leading-[1.05] tracking-[-.045em] sm:text-[clamp(36px,6.6vw,60px)] lg:text-[clamp(34px,3.6vw,54px)]">
+        <h1 aria-label={`${t("h1a")} ${t("h1b")} 18kbio`} className="whitespace-nowrap text-[clamp(22px,7.6vw,44px)] font-bold leading-[1.05] tracking-[-.045em] sm:text-[clamp(36px,6.4vw,64px)] lg:text-[clamp(44px,4.8vw,76px)]">
           <span aria-hidden>
             {words.map((w, i) => <span key={w + i}><Word i={i}>{w}</Word>{" "}</span>)}
             <Word i={words.length}>{t("h1b")}</Word>{" "}
@@ -97,12 +96,12 @@ export default function Hero() {
               value={handle} onChange={e => setHandle(sanitize(e.target.value))} />
             <button className="btn" type="submit">{t("take")}</button>
           </div>
-          <p aria-live="polite" className={`mt-3 min-h-5 text-[13.5px] ${status.kind === "ok" ? "text-[#3ddc84]" : status.kind === "no" ? "text-white" : "text-muted"}`}>
+          <p aria-live="polite" className={`mt-3 min-h-5 text-center text-[13.5px] ${status.kind === "ok" ? "text-[#3ddc84]" : status.kind === "no" ? "text-white" : "text-muted"}`}>
             {status.kind === "ok" ? "✓ " : status.kind === "no" ? "✗ " : ""}{t(status.code, { h: handle })}
           </p>
 
           {/* the card with your @ when the name is free (it never pushes the page: it sits under the field) */}
-          <div aria-hidden={!card} className={`absolute inset-x-0 top-full z-10 mx-auto mt-3 w-full max-w-[400px] lg:mx-0 rounded-[22px] border border-white/15 bg-[#0b0b0b] p-4 shadow-[0_30px_60px_-30px_rgba(0,0,0,1)] transition-[opacity,transform] duration-300 motion-reduce:transition-none ${card ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>
+          <div aria-hidden={!card} className={`absolute inset-x-0 top-full z-10 mx-auto mt-3 w-full max-w-[400px] rounded-[22px] border border-white/15 bg-[#0b0b0b] p-4 shadow-[0_30px_60px_-30px_rgba(0,0,0,1)] transition-[opacity,transform] duration-300 motion-reduce:transition-none ${card ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>
             <div className="flex items-center gap-3">
               <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-[20px] font-bold uppercase text-black">{handle.slice(0, 1)}</span>
               <span className="min-w-0">
@@ -113,8 +112,6 @@ export default function Hero() {
             <a href="#cards" tabIndex={card ? 0 : -1} className="mt-4 block border-t border-white/10 pt-3 text-center text-[13px] font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">{t("heroCard")}</a>
           </div>
         </form>
-      </div>
-      <Showcase className="h-[420px] max-lg:mt-28 sm:h-[480px] lg:h-[min(600px,calc(70svh*var(--vz,1)))]" />
       </div>
     </section>
   );

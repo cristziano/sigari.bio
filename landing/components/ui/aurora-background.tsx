@@ -29,8 +29,22 @@ void main(){
 
 export default function AuroraBackground() {
   const cv = useRef<HTMLCanvasElement>(null);
+  // the silk starts a moment after the page is shown (so the words paint first) and fades in
   useEffect(() => {
-    const c = cv.current;
+    let off: (() => void) | undefined;
+    const id = setTimeout(() => { off = silk(cv.current); }, 700);
+    return () => { clearTimeout(id); off?.(); };
+  }, []);
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-[#0b0b0b]">
+      <canvas ref={cv} className="size-full opacity-0 transition-opacity duration-[1200ms]" />
+      {/* fine film grain over everything: the black feels alive without a colour or a visible shape */}
+      <div className="grain" />
+    </div>
+  );
+}
+
+function silk(c: HTMLCanvasElement | null) {
     const gl = c?.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
     if (!c || !gl) return;
     const sh = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
@@ -65,17 +79,9 @@ export default function AuroraBackground() {
     const vis = () => (document.hidden ? stop() : start());
     const re = () => { size(); draw(); };
     const sc = () => { if (still) draw(); };
-    draw(); start();
+    draw(); start(); c.style.opacity = "1";
     document.addEventListener("visibilitychange", vis);
     addEventListener("resize", re);
     addEventListener("scroll", sc, { passive: true });
     return () => { stop(); document.removeEventListener("visibilitychange", vis); removeEventListener("resize", re); removeEventListener("scroll", sc); };
-  }, []);
-  return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 bg-[#0b0b0b]">
-      <canvas ref={cv} className="size-full" />
-      {/* fine film grain over everything: the black feels alive without a colour or a visible shape */}
-      <div className="grain" />
-    </div>
-  );
 }

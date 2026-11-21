@@ -10,6 +10,7 @@ import EditDemo from "@/components/EditDemo";
 import HowItWorks from "@/components/HowItWorks";
 import Stats from "@/components/Stats";
 import Plans from "@/components/Plans";
+import Faq from "@/components/Faq";
 import { Footer, PageEffects } from "@/components/Footer";
 
 export default function Landing() {
@@ -31,6 +32,7 @@ function Page() {
         <Proof />
         <Stats />
         <Plans />
+        <Faq />
       </main>
       <Footer />
       <PageEffects />

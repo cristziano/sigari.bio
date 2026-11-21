@@ -23,6 +23,7 @@ export function Footer() {
           <a href="/dashboard" className={link}>{t("dashboard")}</a>
           <a href="/accedi" className={link}>{t("login")}</a>
           <a href="/paste" className={link}>Paste</a>
+          <a href="#faq" className={link}>{t("faqNav")}</a>
         </nav>
         <nav aria-label={t("footCommunity")} className={col}>
           <b className="mb-1 text-[13px] font-semibold text-white">{t("footCommunity")}</b>
@@ -33,6 +34,8 @@ export function Footer() {
           <b className="mb-1 text-[13px] font-semibold text-white">{t("footLegal")}</b>
           <a href="/privacy" className={link}>{t("privacy")}</a>
           <a href="/termini" className={link}>{t("terms")}</a>
+          <a href="/privacy#cookie" className={link}>{t("cookie")}</a>
+          <a href="https://discord.gg/18k" target="_blank" rel="noopener noreferrer" className={link}>{t("contact")}</a>
         </nav>
       </div>
       <div className="mx-auto mt-14 flex max-w-[1180px] flex-wrap justify-between gap-3 border-t border-line py-6 text-[13px] text-[#b0b0b0]">

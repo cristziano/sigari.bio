@@ -144,10 +144,10 @@ export default function EditDemo() {
   }, [inView, cur]);
 
   return (
-    <section ref={sec} id="index" aria-label={`${t("demoT1")} ${t("demoT2")}`} className="px-4 py-12 sm:px-[clamp(16px,6vw,96px)] md:py-16">
+    <section ref={sec} id="index" aria-label={t("demoT")} className="px-4 py-12 sm:px-[clamp(16px,6vw,96px)] md:py-16">
       {/* left: the phone that changes; right: the title on top and the steps under it */}
       <div className="mx-auto grid max-w-[1080px] items-center gap-x-[clamp(24px,5vw,72px)] gap-y-6 md:grid-cols-[auto_minmax(0,1fr)]">
-        <h2 className="text-[clamp(30px,4.4vw,56px)] font-bold leading-[1.02] tracking-[-.045em] md:col-start-2 md:row-start-1 md:self-end">{t("demoT1")}<br /><span className="chrome">{t("demoT2")}</span></h2>
+        <h2 className="text-[clamp(30px,4.4vw,56px)] font-bold leading-[1.02] tracking-[-.045em] md:col-start-2 md:row-start-1 md:self-end">{t("demoT")}</h2>
 
         {/* the phone: the same frame as the dashboard preview (360 px wide, up to 720 px tall, thin border, 34 px corners),
             with the profile drawn at its real size, exactly like there */}
@@ -164,11 +164,10 @@ export default function EditDemo() {
               const on = i === cur, done = i < cur;
               return (
                 <li key={i} aria-current={on ? "step" : undefined}
-                  className={`relative rounded-2xl border px-3.5 py-3 transition-colors duration-300 md:px-4 ${on ? "chrome-frame border-transparent bg-[#141414]" : "border-white/10 bg-[#0d0d0d]/80"}`}>
-                  {on && <><i aria-hidden className="spark left-2 top-1.5" /><i aria-hidden className="spark spark-2 bottom-2 right-3" /></>}
+                  className={`relative rounded-2xl border px-3.5 py-3 transition-colors duration-300 md:px-4 ${on ? "border-white/35 bg-[#141414]" : "border-white/10 bg-[#0d0d0d]/80"}`}>
                   <span className="flex items-center gap-2.5">
-                    <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-lg md:size-8 ${on ? "bg-white text-black" : done ? "border border-white/30 text-white" : "border border-white/12 text-[#6f6f6f]"}`}>{done ? "✓" : <StepIcon i={i} />}</span>
-                    <b className={`text-[15px] font-semibold tracking-[-.02em] md:text-[17px] ${on ? "text-white" : done ? "text-[#bdbdbd]" : "text-[#6f6f6f]"}`}>{title}</b>
+                    <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-lg md:size-8 ${on ? "bg-white text-black" : done ? "border border-white/30 text-white" : "border border-white/12 text-[#8f8f8f]"}`}>{done ? "✓" : <StepIcon i={i} />}</span>
+                    <b className={`text-[15px] font-semibold tracking-[-.02em] md:text-[17px] ${on ? "text-white" : done ? "text-[#bdbdbd]" : "text-[#8f8f8f]"}`}>{title}</b>
                   </span>
                   {on && i > 0 && <span className="mt-3 block max-md:hidden"><Tool i={i} /></span>}
                   <i aria-hidden key={on ? `${step}${auto}` : "x"} className={`absolute bottom-0 left-4 right-4 h-[2px] origin-left rounded bg-white/80 ${on && auto && step >= 0 && i < 3 ? "tile-bar" : "scale-x-0"}`} />

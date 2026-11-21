@@ -69,7 +69,7 @@ body { background: transparent; font-family: var(--font-sans); -webkit-font-smoo
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 
 /* ---------- hero: the name "18kbio" in italic serif, letters in one by one, then a slow wave of light ---------- */
-.hx-name { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.hx-name { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; font-size: 1.16em; line-height: .9; }
 /* Y2K chrome: polished silver inside the letters (a dark horizon line in the middle, light at the top and bottom) */
 .chrome, .hx-name i { background: linear-gradient(180deg, #ffffff 0%, #eef2f7 22%, #a9b1bc 44%, #5a616b 52%, #6f7883 58%, #c9d0d9 80%, #ffffff 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
@@ -79,7 +79,12 @@ body { background: transparent; font-family: var(--font-sans); -webkit-font-smoo
 .hx-name i { display: inline-block; font-style: inherit; opacity: 0; transform: translateY(.35em) rotate(6deg); filter: blur(6px);
   animation: hxIn 900ms var(--ease-out) forwards, hxWave 5.5s ease-in-out infinite; animation-delay: var(--d), calc(var(--d) + 1.6s); }
 @keyframes hxIn { to { opacity: 1; transform: none; filter: none; } }
-@keyframes hxWave { 0%, 70%, 100% { text-shadow: none; } 80% { text-shadow: 0 0 18px rgb(255 255 255 / .55); } }
+/* the gleam: every few seconds a light runs over the letters one after the other, and each one lifts a hair */
+@keyframes hxWave { 0%, 72%, 100% { filter: none; transform: none; } 80% { filter: brightness(1.45) drop-shadow(0 0 14px rgb(255 255 255 / .45)); transform: translateY(-.03em); } }
+/* the light behind the hero: white, very faint, it breathes */
+.hero-light { background: radial-gradient(closest-side, rgb(255 255 255 / .075), rgb(255 255 255 / .02) 55%, transparent); animation: heroLight 7s ease-in-out infinite alternate; }
+@keyframes heroLight { from { opacity: .7; transform: translate(-50%, -50%) scale(.94); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .hero-light { animation: none; } }
 
 /* ---------- live demo: the steps list and the phone (stop motion) ---------- */
 /* "Lo cambi come vuoi": the bar under the current tile fills while that step plays */
@@ -115,18 +120,6 @@ body { background: transparent; font-family: var(--font-sans); -webkit-font-smoo
 
 
 
-
-/* the current step tile: a thin chrome frame that turns, and two little sparkles */
-.chrome-frame::before { content: ""; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: conic-gradient(from var(--ang), #ffffff, #9aa2ad 18%, #2b2f35 32%, #e4e9ef 48%, #ffffff 56%, #6d7580 72%, #d7dde5 88%, #ffffff);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: spinBorder 3.2s linear infinite; }
-.chrome-frame { box-shadow: 0 0 0 1px rgb(255 255 255 / .05), 0 18px 40px -18px rgb(255 255 255 / .18); }
-.spark { position: absolute; width: 10px; height: 10px; pointer-events: none; z-index: 2;
-  background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation: twinkle 2.4s ease-in-out infinite; }
-.spark-2 { width: 7px; height: 7px; animation-delay: -1.2s; }
-@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 45% { opacity: 1; transform: scale(1) rotate(45deg); } 60% { opacity: .9; } }
-@media (prefers-reduced-motion: reduce) { .chrome-frame::before, .spark { animation: none; } .spark { opacity: .8; } }
 
 /* "Tre passi" scenes: page loading, moving banner, chrome ring, equalizer, light sweeping over the links */
 .sk { display: block; background: #161616; position: relative; overflow: hidden; }

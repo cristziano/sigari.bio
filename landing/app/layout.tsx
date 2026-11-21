@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     description: "Un nome, una pagina, tutto quello che fai. Prendila prima che lo faccia qualcun altro.",
     images: [{ url: "https://18kbio.xyz/og.png", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", images: ["https://18kbio.xyz/og.png"] },
+  twitter: { card: "summary_large_image", title: "18kbio · Prendi la tua @", description: "Un nome, una pagina, tutto quello che fai. Gratis, per sempre.", images: ["https://18kbio.xyz/og.png"] },
   alternates: { canonical: "https://18kbio.xyz/" },
 };
 

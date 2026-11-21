@@ -234,7 +234,7 @@ export default function HowItWorks() {
   }, []);
 
   return (
-    <section aria-label={`${t("howT1")} ${t("howT2")}`} className="px-4 sm:px-[clamp(16px,6vw,96px)]">
+    <section aria-label={t("howT")} className="px-4 sm:px-[clamp(16px,6vw,96px)]">
       {/* three screens of scroll; the stage stays still while you go through them */}
       <div ref={wrap} className="relative mx-auto max-w-[1180px]" style={{ height: "calc(300svh * var(--vz, 1))" }}>
         {[0, 1, 2].map(i => <div key={i} ref={el => { marks.current[i] = el; }} aria-hidden className="absolute inset-x-0 h-px" style={{ top: `calc(${i * 100}svh * var(--vz, 1))` }} />)}
@@ -242,7 +242,7 @@ export default function HowItWorks() {
           style={{ height: "calc(100svh * var(--vz, 1))" }}>
           {/* right: the title on top, the steps under it (the current one is open); left: the scene of that step */}
           <div className="flex flex-col gap-4 md:col-start-2 md:row-start-1 md:gap-6">
-          <h2 className="text-[clamp(28px,4.2vw,56px)] font-bold leading-[1.02] tracking-[-.045em]">{t("howT1")} <span className="chrome">{t("howT2")}</span></h2>
+          <h2 className="text-[clamp(28px,4.2vw,56px)] font-bold leading-[1.02] tracking-[-.045em]">{t("howT")}</h2>
           {/* phones: the three numbers in a row, the current one white */}
           <div aria-hidden className="flex items-center gap-2 md:hidden">
             {steps.map((_, i) => <span key={i} className="flex items-center gap-2"><i className={`grid size-7 place-items-center rounded-full border text-[12px] font-semibold not-italic transition-colors duration-300 ${i <= active ? "border-white bg-white text-black" : "border-white/20 text-[#8a8a8a]"}`}>{i + 1}</i>{i < 2 && <i className={`h-px w-8 transition-colors duration-300 ${i < active ? "bg-white" : "bg-white/15"}`} />}</span>)}
