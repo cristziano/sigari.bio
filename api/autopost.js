@@ -1,8 +1,8 @@
 const { limited } = require("./_limit");
-// GET /api/autopost: posts 4 random Pinterest pictures in the 18k pfps channel,
+// GET /api/autopost: posts 1 random Pinterest picture (2 for matching pfps) in the 18k pfps channel,
 // once a day. A scheduler (GitHub Actions, every hour) just opens this address:
 // the function itself decides if it is time, so opening it more often cannot spam.
-// Every post: 4 pictures of one topic, only pictures. The next post uses another topic.
+// Every post: 1 picture (a matching pair: 2), only pictures. The next post uses another topic.
 // State lives in the channel itself (the invisible link of the bot's pictures).
 //   ?dry=1  -> only shows what it would post (nothing is sent)
 //   ?test=1 -> posts now, without waiting a day (never twice within an hour); &topic=xyz chooses one of TOPICS
@@ -81,9 +81,9 @@ module.exports = async (req, res) => {
     const res0 = await pinterest(topic);
     const fresh0 = u => !seen.has(u.split("?")[0]);
     const found = res0.filter(fresh0);
-    // Matching topics: 2 real pairs (A, B, A, B) from carousel pins; otherwise 4 single pictures
+    // Matching topics: 1 real pair (A, B) from carousel pins; otherwise 1 picture
     const pairs = shuffle(res0.pairs.filter(p => p.every(fresh0)));
-    const pick = isMatching(topic) && pairs.length ? pairs.slice(0, 2).flat().concat(shuffle(found).slice(0, Math.max(0, 4 - pairs.slice(0, 2).length * 2))).slice(0, 4) : shuffle(found).slice(0, 4);
+    const pick = isMatching(topic) && pairs.length ? pairs[0].slice(0, 2) : shuffle(found).slice(0, 1);
     if (pick.length < 2) { res.statusCode = 502; return res.end(JSON.stringify({ error: "Pinterest non ha dato abbastanza foto per questo topic.", topic })); }
     // Only pictures: no title, no text. Embeds that share the same url show up as one gallery.
     const link = SEARCH + encodeURIComponent(topic);
