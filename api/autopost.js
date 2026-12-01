@@ -84,7 +84,7 @@ module.exports = async (req, res) => {
     // Matching topics: 1 real pair (A, B) from carousel pins; otherwise 1 picture
     const pairs = shuffle(res0.pairs.filter(p => p.every(fresh0)));
     const pick = isMatching(topic) && pairs.length ? pairs[0].slice(0, 2) : shuffle(found).slice(0, 1);
-    if (pick.length < 2) { res.statusCode = 502; return res.end(JSON.stringify({ error: "Pinterest non ha dato abbastanza foto per questo topic.", topic })); }
+    if (!pick.length) { res.statusCode = 502; return res.end(JSON.stringify({ error: "Pinterest non ha dato abbastanza foto per questo topic.", topic })); }
     // Only pictures: no title, no text. Embeds that share the same url show up as one gallery.
     const link = SEARCH + encodeURIComponent(topic);
     const pairsUsed = isMatching(topic) ? Math.min(2, pairs.length) : 0;
