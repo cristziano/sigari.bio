@@ -1,5 +1,5 @@
 # Every hour opens 18k.bio's autopost address. The address itself decides
-# whether it is time (about every 3 hours), so this needs no secrets.
+# whether it is time (once a day), so this needs no secrets.
 name: Foto automatiche 18k
 on:
   schedule:

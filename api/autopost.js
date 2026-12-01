@@ -1,11 +1,11 @@
 const { limited } = require("./_limit");
 // GET /api/autopost: posts 4 random Pinterest pictures in the 18k pfps channel,
-// about every 3 hours. A scheduler (GitHub Actions, every hour) just opens this address:
+// once a day. A scheduler (GitHub Actions, every hour) just opens this address:
 // the function itself decides if it is time, so opening it more often cannot spam.
 // Every post: 4 pictures of one topic, only pictures. The next post uses another topic.
 // State lives in the channel itself (the invisible link of the bot's pictures).
 //   ?dry=1  -> only shows what it would post (nothing is sent)
-//   ?test=1 -> posts now, without waiting 3 hours (never twice within an hour); &topic=xyz chooses one of TOPICS
+//   ?test=1 -> posts now, without waiting a day (never twice within an hour); &topic=xyz chooses one of TOPICS
 const { discord } = require("./_discord");
 const { pinterest, shuffle, isMatching } = require("./_pinterest");
 
@@ -18,7 +18,7 @@ async function findChannel() {
   const c = all.find(x => x.type === 0 && /pinterest/i.test(x.name)) || all.find(x => x.type === 0 && /auto/i.test(x.name));
   return c ? c.id : "";
 }
-const EVERY = 2.75 * 3600e3; // the hourly scheduler + this gap = about every 3 hours
+const EVERY = 23.5 * 3600e3; // the hourly scheduler + this gap = one picture a day
 
 // Real artists of the 18k vibe and live photos: vague "aesthetic" searches bring memes and text, so none here
 const TOPICS = [
@@ -30,8 +30,8 @@ const TOPICS = [
 ];
 
 
-// PAUSED (2026-11-15): the bot was posting too many pictures. Set to false to turn it back on.
-const PAUSED = true;
+// PAUSED: true stops the bot. (2026-11-15 paused: too many pictures; 2026-12-01 back on, one picture a day.)
+const PAUSED = false;
 
 module.exports = async (req, res) => {
   if (PAUSED) { res.setHeader("Content-Type", "application/json; charset=utf-8"); res.setHeader("Cache-Control", "no-store"); return res.end(JSON.stringify({ paused: true })); }
